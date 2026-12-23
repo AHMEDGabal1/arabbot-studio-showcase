@@ -1,8 +1,55 @@
-# ArabBot Studio
+<div align="center">
+  <img src="assets/banner.png" width="100%" alt="ArabBot Studio — multi-tenant, Arabic-first AI agent platform for WhatsApp Business" />
+</div>
 
-**Multi-tenant, Arabic-first AI agent platform for WhatsApp Business, built for how MENA customers actually write.**
+<p align="center">
+  <a href="https://arabbot-studio-fe.aiorg1.workers.dev"><img src="https://img.shields.io/badge/Live%20Product%20Tour-10B981?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Open the live ArabBot Studio product tour" /></a>
+  <img src="https://img.shields.io/badge/Source%20Code-Private-0F172A?style=for-the-badge&logo=github&logoColor=white" alt="Source code is private" />
+  <img src="https://img.shields.io/badge/Stage-Active%20Development-0F766E?style=for-the-badge" alt="Active development" />
+</p>
 
-> **Source code is private.** This repository is a project showcase. A public product tour is linked below, and a code walkthrough is available on request.
+<p align="center">
+  <strong>Multi-tenant, Arabic-first AI agent platform for WhatsApp Business</strong> — built for how MENA customers actually write.
+</p>
+
+> **Source code is private.** This repository is a project showcase. A public product tour is linked above, and a code walkthrough is available on request.
+
+## Product Preview
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/landing-hero.png" width="100%" alt="ArabBot Studio landing page for Arabic AI agents on WhatsApp Business" /><br/>
+      <sub><strong>Landing page</strong> — entry point to the live product tour</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/dashboard.png" width="100%" alt="ArabBot Studio workspace dashboard showing demo bots, conversations, and handoff requests" /><br/>
+      <sub><strong>Workspace dashboard</strong> — bots, conversations, and handoffs at a glance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/dialect-studio.png" width="100%" alt="Dialect Studio testing Arabic dialect routing and normalization" /><br/>
+      <sub><strong>Dialect Studio</strong> — interactive routing across Arabic dialects</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/specialist-agents.png" width="100%" alt="Specialist agents configuration with demo sales, orders, complaints, and FAQ agents" /><br/>
+      <sub><strong>Specialist agents</strong> — intent routing and custom sub-agents</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/safety-guardrails.png" width="100%" alt="Safety guardrails builder with quick presets and custom blocking, replacement, and escalation rules" /><br/>
+      <sub><strong>Safety guardrails</strong> — quick presets and tenant-defined rules</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/handoffs-queue.png" width="100%" alt="Live agent handoff console with a demo customer escalation ticket" /><br/>
+      <sub><strong>Handoff console</strong> — review escalations and reply to customers directly</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub>Screens from the product-tour environment with seeded demo data. No real customer data is shown.</sub></p>
 
 ## Problem
 
@@ -115,10 +162,25 @@ flowchart LR
 
 ## Verification
 
-- **CI:** GitHub Actions runs backend tests, Alembic migrations on SQLite, upgrade and downgrade checks on PostgreSQL 16, frontend lint with zero warnings, Vitest tests, type-check and production build, dependency audits, and a Gitleaks secret scan.
-- **Tests:** 100+ test modules across the pytest backend and Vitest frontend suites, plus billing end-to-end scenarios.
+### Test & CI footprint
+
+<p align="center">
+  <img src="assets/test-chart.png" width="100%" alt="ArabBot Studio engineering footprint: 109 test modules, 25 architecture and design decision records, and migration CI across two database engines" />
+</p>
+
+- **Tests:** 109 test modules across the codebase — 39 backend unit, 28 backend integration, 4 backend E2E, and 38 frontend Vitest — including billing webhook and subscription lifecycle scenarios.
+- **CI:** GitHub Actions runs the backend tests, Alembic migrations on SQLite, upgrade and downgrade checks on PostgreSQL 16, frontend lint with zero warnings, Vitest tests, type-check and production build, dependency audits, and a Gitleaks secret scan.
 - **Design record:** 25 architecture and design decision records under `docs/decisions`.
-- **Evaluation harness:** the repo includes an evaluation script for intent accuracy, retrieval recall, and latency. Its latest checked-in smoke run (10 queries over an 8-document corpus) recorded 10/10 intent matches and 9/9 Recall@5; this is a small smoke check, not a production benchmark.
+
+### Evaluation snapshot
+
+<p align="center">
+  <img src="assets/eval-chart.png" width="100%" alt="Checked-in evaluation smoke run: 10/10 intent accuracy, 9/9 Recall@5, FAISS search p50 0.23 ms and p95 2.15 ms, and total retrieval p50 398.17 ms and p95 689.80 ms" />
+</p>
+
+- **Smoke run:** the latest checked-in run (`2026-12-23`) evaluated 10 golden queries over an 8-document corpus with `k=5`, across `ar-EG`, `en`, and `FRANCO`. It recorded **10/10 intent accuracy** and **9/9 Recall@5** (nine queries scored for retrieval).
+- **Latency:** local FAISS search measured **0.23 ms p50** / **2.15 ms p95**; total retrieval including query embedding measured **398.17 ms p50** / **689.80 ms p95**.
+- **Scope:** this is a small checked-in smoke check, not a production benchmark. The evaluation harness supports intent accuracy, retrieval recall, and latency checks.
 
 ## Status
 
